@@ -1,0 +1,319 @@
+/* High Desert Yard — explainer theme: warm desert, big readable type */
+
+:root {
+  --bg: #f6efe2;
+  --bg-deep: #1f1610;
+  --card: #fffdf8;
+  --ink: #241b11;
+  --muted: #7a6a52;
+  --line: #e4d6bc;
+  --accent: #c2541b;
+  --accent-dark: #8d3a0f;
+  --plain-bg: #edf3e6;
+  --plain-edge: #5d7c4a;
+  --analogy-bg: #fdf3d3;
+  --analogy-edge: #c2961d;
+  --warn-bg: #fbe7e0;
+  --warn-edge: #b3361c;
+  --do: #2e6b3a;
+  --defer: #9a6c0c;
+  --kill: #a32413;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-padding-top: 5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3, .big {
+  font-family: "Fraunces", Georgia, serif;
+  line-height: 1.15;
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  background:
+    linear-gradient(180deg, rgba(31, 22, 16, 0.92), rgba(31, 22, 16, 0.97)),
+    repeating-linear-gradient(-45deg, #2a1d13 0 22px, #241910 22px 44px);
+  color: #f6efe2;
+  padding: 4.5rem 1.25rem 3.5rem;
+  text-align: center;
+}
+
+.hero .kicker {
+  display: inline-block;
+  border: 1px solid rgba(246, 239, 226, 0.35);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e8c99a;
+  margin-bottom: 1.4rem;
+}
+
+.hero h1 {
+  margin: 0 auto 1rem;
+  max-width: 17ch;
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  font-weight: 700;
+}
+
+.hero h1 em { color: #ee9b5c; font-style: normal; }
+
+.hero .sub {
+  max-width: 58ch;
+  margin: 0 auto 0.75rem;
+  font-size: 1.1rem;
+  color: #ded2bd;
+}
+
+.hero .provenance {
+  font-size: 0.85rem;
+  color: #a8927a;
+  max-width: 64ch;
+  margin: 1.25rem auto 0;
+}
+
+/* ---------- sticky nav ---------- */
+
+.toc {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(246, 239, 226, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+
+.toc ul {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0.55rem 1rem;
+  max-width: 1000px;
+}
+
+.toc a {
+  display: inline-block;
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  color: var(--accent-dark);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.toc a:hover, .toc a:focus { background: var(--accent); color: #fff; }
+
+/* ---------- sections ---------- */
+
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+  counter-reset: sec;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 2rem 2rem 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 10px rgba(36, 27, 17, 0.05);
+}
+
+.card h2 {
+  counter-increment: sec;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin: 0 0 1rem;
+  color: var(--accent-dark);
+}
+
+.card h2::before {
+  content: counter(sec, decimal-leading-zero);
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.card h4 { margin: 1.25rem 0 0.4rem; font-size: 1rem; }
+
+p { margin: 0.7rem 0; }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.35rem 0; }
+
+dfn {
+  font-style: normal;
+  font-weight: 700;
+  border-bottom: 2px dotted var(--accent);
+}
+
+/* ---------- callouts ---------- */
+
+.plain, .analogy, .warn {
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  margin: 1.1rem 0;
+  border-left: 5px solid;
+}
+
+.callout-label {
+  margin: 0 0 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.plain { background: var(--plain-bg); border-color: var(--plain-edge); }
+.plain .callout-label { color: #44613a; }
+
+.analogy { background: var(--analogy-bg); border-color: var(--analogy-edge); }
+.analogy .callout-label { color: #8a6a0e; }
+
+.warn { background: var(--warn-bg); border-color: var(--warn-edge); }
+.warn .callout-label { color: var(--warn-edge); }
+
+.plain p:not(.callout-label),
+.analogy p:not(.callout-label),
+.warn p:not(.callout-label) { margin: 0.3rem 0; }
+
+/* ---------- stat cards ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.stat {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.85rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.stat .big {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.stat .label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* ---------- tables ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+  min-width: 560px;
+}
+
+thead th {
+  background: var(--bg-deep);
+  color: #f0e6d4;
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) { background: #faf5ea; }
+
+/* ---------- verdict badges ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.badge.do { background: var(--do); }
+.badge.defer { background: var(--defer); }
+.badge.kill { background: var(--kill); }
+
+/* ---------- glossary ---------- */
+
+.glossary { margin: 1rem 0 0; }
+
+.glossary dt {
+  font-weight: 700;
+  color: var(--accent-dark);
+  margin-top: 0.9rem;
+}
+
+.glossary dd { margin: 0.15rem 0 0 0; padding-left: 0; }
+
+/* ---------- footer ---------- */
+
+footer {
+  background: var(--bg-deep);
+  color: #b7a488;
+  text-align: center;
+  padding: 2.5rem 1.25rem;
+  font-size: 0.85rem;
+}
+
+footer p { max-width: 64ch; margin: 0.4rem auto; color: #b7a488; }
+
+@media (max-width: 640px) {
+  .card { padding: 1.4rem 1.1rem 1.1rem; }
+  body { font-size: 1rem; }
+}
